@@ -84,7 +84,7 @@ def build_identity_index_map(dataset: _HasTargets) -> dict[int, list[int]]:
     Returns:
         Dictionary mapping ``identity_id -> list[dataset_index]``.
     """
-    identity_to_indices = {}
+    identity_to_indices: dict[int, list[int]] = {}
     for index, identity in enumerate(dataset.targets):
         if identity not in identity_to_indices:
             identity_to_indices[identity] = []
