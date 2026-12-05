@@ -1,5 +1,6 @@
 """Dataset loaders, image transforms, and identity-aware PK batch sampling."""
 
+import random
 from collections.abc import Iterator, Sequence
 from typing import Protocol
 
@@ -38,7 +39,15 @@ def get_train_transforms(
           aligns input pixel distributions with pretrained ``resnet18`` and
           ``mobilenet_v3_small`` backbones.
     """
-    raise NotImplementedError
+    return transforms.Compose(
+        [
+            transforms.Resize(image_size),
+            transforms.RandomHorizontalFlip(),
+            transforms.ColorJitter(brightness=0.1, contrast=0.1),
+            transforms.ToTensor(),
+            transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+        ]
+    )
 
 
 def get_eval_transforms(
@@ -56,7 +65,13 @@ def get_eval_transforms(
         - **Determinism:** Random augmentations are omitted so gallery templates and probe
           queries map to reproducible points on the embedding hypersphere.
     """
-    raise NotImplementedError
+    return transforms.Compose(
+        [
+            transforms.Resize(image_size),
+            transforms.ToTensor(),
+            transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
+        ]
+    )
 
 
 def build_identity_index_map(dataset: _HasTargets) -> dict[int, list[int]]:
@@ -69,7 +84,13 @@ def build_identity_index_map(dataset: _HasTargets) -> dict[int, list[int]]:
     Returns:
         Dictionary mapping ``identity_id -> list[dataset_index]``.
     """
-    raise NotImplementedError
+    identity_to_indices = {}
+    for index, identity in enumerate(dataset.targets):
+        if identity not in identity_to_indices:
+            identity_to_indices[identity] = []
+        identity_to_indices[identity].append(index)
+
+    return identity_to_indices
 
 
 class PKBatchSampler(Sampler[list[int]]):
@@ -111,12 +132,41 @@ class PKBatchSampler(Sampler[list[int]]):
         seed: int | None = None,
     ) -> None:
         """Init the PKBatchSampler."""
-        raise NotImplementedError
+        if p <= 1 or k <= 1:
+            raise ValueError("k and p must be > 1")
+        if batches_per_epoch is None:
+            batches_per_epoch = max(1, len(identity_to_indices) // p)
+        if batches_per_epoch <= 0:
+            raise ValueError("batches_per_epoch must be > 0")
+        if len(identity_to_indices.keys()) < p:
+            raise ValueError("Number of identities must be at least p")
+        for key in identity_to_indices:
+            if len(identity_to_indices[key]) == 0:
+                raise ValueError(f"Identity {key} has no data")
+
+        self.identity_to_indices = identity_to_indices
+        self.batches_per_epoch = batches_per_epoch
+        self.p = p
+        self.k = k
+
+        self.seed = random.Random(seed)
 
     def __len__(self) -> int:
         """Returns the total number of batches in one epoch."""
-        raise NotImplementedError
+        return self.batches_per_epoch
 
     def __iter__(self) -> Iterator[list[int]]:
         """Yields batches of dataset indices of length ``P * K``."""
-        raise NotImplementedError
+        for _ in range(self.batches_per_epoch):
+            batch: list[int] = []
+            sampled_identities = self.seed.sample(
+                list(self.identity_to_indices.keys()), k=self.p
+            )
+            for identity in sampled_identities:
+                if len(self.identity_to_indices[identity]) >= self.k:
+                    batch.extend(self.seed.sample(self.identity_to_indices[identity], k=self.k))
+                else:
+                    batch.extend(
+                        self.seed.choices(self.identity_to_indices[identity], k=self.k)
+                    )
+            yield batch

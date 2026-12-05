@@ -4,6 +4,8 @@ from typing import Literal
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
+import torchvision.models as models
 
 
 class FaceEmbeddingNet(nn.Module):
@@ -44,7 +46,28 @@ class FaceEmbeddingNet(nn.Module):
             pretrained: If True, initializes with ImageNet pre-trained weights.
             freeze_backbone: If True, freezes backbone layers and trains only the head.
         """
-        raise NotImplementedError
+        super().__init__()
+        self.embedding_dim = embedding_dim
+        if backbone == "resnet18":
+            weights = models.ResNet18_Weights.DEFAULT if pretrained else None
+            network = models.resnet18(weights=weights)
+            feature_dim = network.fc.in_features
+            network.fc = nn.Identity()
+
+        elif backbone == "mobilenet_v3_small":
+            weights = models.MobileNet_V3_Small_Weights.DEFAULT if pretrained else None
+            network = models.mobilenet_v3_small(weights=weights)
+            feature_dim = network.classifier[-1].in_features
+            network.classifier[-1] = nn.Identity()
+        else:
+            raise ValueError(f"Invalid backbone {backbone}")
+
+        self.backbone = network
+        self.projection_head = nn.Linear(feature_dim, embedding_dim)
+
+        if freeze_backbone:
+            for parameter in self.backbone.parameters():
+                parameter.requires_grad = False
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Extracts and L2-normalizes face embeddings.
@@ -55,4 +78,6 @@ class FaceEmbeddingNet(nn.Module):
         Returns:
             L2-normalized embeddings of shape (B, embedding_dim).
         """
-        raise NotImplementedError
+        features = self.backbone(x)
+        embeddings = self.projection_head(features)
+        return F.normalize(embeddings, p=2, dim=1)
