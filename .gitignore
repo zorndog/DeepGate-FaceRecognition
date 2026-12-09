@@ -226,3 +226,6 @@ __marimo__/
 /data/faces.zip
 /data/__MACOSX/
 /data/faces 2
+
+# Model weights (too large for git)
+checkpoints/**/*.pt

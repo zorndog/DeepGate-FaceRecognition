@@ -1,0 +1,174 @@
+{
+  "config": {
+    "mining_strategy": "semi_hard",
+    "fallback": "none",
+    "margin": 0.2,
+    "backbone_lr": 0.0003,
+    "projection_lr": 0.0029999999999999996,
+    "backbone_frozen": false,
+    "epochs": 15,
+    "embedding_dim": 128
+  },
+  "history": [
+    {
+      "train_loss": 0.1330251665392392,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8434,
+      "val_auc": 0.9095001600000001,
+      "val_eer": 0.16749999999999998,
+      "val_margin": 1.3484538001161068,
+      "epoch": 1,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.1204952115953808,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8433,
+      "val_auc": 0.9096616,
+      "val_eer": 0.15839999999999999,
+      "val_margin": 1.2552294263135644,
+      "epoch": 2,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.11621179106369825,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8494,
+      "val_auc": 0.91584064,
+      "val_eer": 0.1532,
+      "val_margin": 1.2938497477967292,
+      "epoch": 3,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.11190498893109846,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.871,
+      "val_auc": 0.9352325200000001,
+      "val_eer": 0.1301,
+      "val_margin": 1.3961725590765477,
+      "epoch": 4,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.10971374159127893,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8565,
+      "val_auc": 0.9302307599999999,
+      "val_eer": 0.14549999999999996,
+      "val_margin": 1.321258059955202,
+      "epoch": 5,
+      "is_best": false
+    },
+    {
+      "train_loss": 0.10631394050490688,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8659,
+      "val_auc": 0.93436996,
+      "val_eer": 0.13759999999999997,
+      "val_margin": 1.341840861415118,
+      "epoch": 6,
+      "is_best": false
+    },
+    {
+      "train_loss": 0.10600572131888968,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.869,
+      "val_auc": 0.9372696,
+      "val_eer": 0.13329999999999997,
+      "val_margin": 1.2656211182281374,
+      "epoch": 7,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.10625991959806899,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8638,
+      "val_auc": 0.93476056,
+      "val_eer": 0.14090000000000003,
+      "val_margin": 1.3574278896253555,
+      "epoch": 8,
+      "is_best": false
+    },
+    {
+      "train_loss": 0.10393399398931315,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8756,
+      "val_auc": 0.9392196800000001,
+      "val_eer": 0.127,
+      "val_margin": 1.333581132845953,
+      "epoch": 9,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.10178076244995628,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8838,
+      "val_auc": 0.9455701599999999,
+      "val_eer": 0.11980000000000002,
+      "val_margin": 1.3757605642627926,
+      "epoch": 10,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.09879057020158835,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8965,
+      "val_auc": 0.9528490799999999,
+      "val_eer": 0.1079,
+      "val_margin": 1.4308905139995738,
+      "epoch": 11,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.09742147889985166,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.8963,
+      "val_auc": 0.95111604,
+      "val_eer": 0.10900000000000001,
+      "val_margin": 1.4477157642142848,
+      "epoch": 12,
+      "is_best": false
+    },
+    {
+      "train_loss": 0.1011787102570836,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.9014,
+      "val_auc": 0.9570500800000001,
+      "val_eer": 0.10389999999999999,
+      "val_margin": 1.4636797390185294,
+      "epoch": 13,
+      "is_best": true
+    },
+    {
+      "train_loss": 0.0881786030048216,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.9024,
+      "val_auc": 0.9560455999999999,
+      "val_eer": 0.10699999999999998,
+      "val_margin": 1.48479835068658,
+      "epoch": 14,
+      "is_best": false
+    },
+    {
+      "train_loss": 0.09089788936183486,
+      "active_triplets_ratio": 1.0,
+      "val_accuracy": 0.9023,
+      "val_auc": 0.9574654800000001,
+      "val_eer": 0.10260000000000002,
+      "val_margin": 1.4842645426031202,
+      "epoch": 15,
+      "is_best": true
+    }
+  ],
+  "notebook_config": {
+    "freeze_backbone": false,
+    "backbone_lr": 0.0003,
+    "mining_strategy": "semi_hard",
+    "fallback": "none",
+    "margin": 0.2,
+    "p": 12,
+    "k": 4,
+    "epochs": 15
+  }
+}

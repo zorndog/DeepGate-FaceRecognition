@@ -63,7 +63,14 @@ class TripletMarginLoss(nn.Module):
         reduction: Literal["mean", "sum", "none"] = "mean",
     ) -> None:
         """Initializes the TripletMarginLoss."""
-        raise NotImplementedError
+        super().__init__()
+        if margin <= 0:
+            raise ValueError("margin must be greater than 0")
+        if reduction not in self.VALID_REDUCTIONS:
+            raise ValueError(f"reduction must be one of {self.VALID_REDUCTIONS}")
+
+        self.margin = margin
+        self.reduction = reduction
 
     def forward(
         self,
@@ -95,4 +102,19 @@ class TripletMarginLoss(nn.Module):
               ``losses.sum()`` returns ``0.0`` while keeping the tensor connected to the
               PyTorch autograd graph so ``loss.backward()`` executes safely.
         """
-        raise NotImplementedError
+        if anchors.ndim != 2 or positives.ndim != 2 or negatives.ndim != 2:
+            raise ValueError("anchors, positives, and negatives must be 2-D tensors")
+
+        if anchors.shape != positives.shape or anchors.shape != negatives.shape:
+            raise ValueError("anchors, positives, and negatives must have the same shape")
+
+        positive_distance = ((anchors - positives) ** 2).sum(dim=-1)
+        negative_distance = ((anchors - negatives) ** 2).sum(dim=-1)
+
+        losses = torch.relu(positive_distance - negative_distance + self.margin)
+
+        if self.reduction == "none":
+            return losses
+        if self.reduction == "sum" or losses.numel() == 0:
+            return losses.sum()
+        return losses.mean()
